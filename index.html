@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conversor de monedas en tiempo real con tasas actualizadas">
+  <title>Conversor de monedas</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="page">
+  <div class="page__bg" aria-hidden="true"></div>
+
+  <div class="page__wrapper">
+    <article class="converter" aria-labelledby="converter-title">
+      <header class="converter__header">
+        <p class="converter__eyebrow">Tasas en vivo</p>
+        <h1 class="converter__title" id="converter-title">Conversor de monedas</h1>
+        <p class="converter__subtitle">Convierte al instante con tipos de cambio actualizados</p>
+      </header>
+
+      <main class="converter__main">
+        <form class="converter__form" id="converter-form" novalidate>
+          <div class="converter__loader" id="converter-loader" aria-live="polite" aria-busy="false" hidden>
+            <span class="converter__loader-spinner" aria-hidden="true"></span>
+            <span class="converter__loader-text">Actualizando tasas…</span>
+          </div>
+
+          <p class="converter__status" id="converter-status" role="status" hidden></p>
+          <p class="converter__meta" id="converter-meta"></p>
+
+          <div class="converter__row converter__row--currencies">
+            <div class="converter__field">
+              <label class="converter__label" for="currency-from">Moneda de origen</label>
+              <select class="converter__select" id="currency-from" name="from" required></select>
+            </div>
+
+            <button
+              type="button"
+              class="converter__swap"
+              id="currency-swap"
+              aria-label="Intercambiar monedas de origen y destino"
+            >
+              <span class="converter__swap-icon" aria-hidden="true">⇄</span>
+            </button>
+
+            <div class="converter__field">
+              <label class="converter__label" for="currency-to">Moneda de destino</label>
+              <select class="converter__select" id="currency-to" name="to" required></select>
+            </div>
+          </div>
+
+          <div class="converter__field converter__field--amount">
+            <label class="converter__label" for="amount">Cantidad</label>
+            <input
+              class="converter__input"
+              type="number"
+              id="amount"
+              name="amount"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              value="1"
+              required
+            >
+          </div>
+
+          <section class="converter__result" id="converter-result" aria-live="polite" aria-atomic="true">
+            <p class="converter__result-label">Resultado</p>
+            <p class="converter__result-value" id="result-value">—</p>
+            <p class="converter__result-rate" id="result-rate"></p>
+          </section>
+        </form>
+
+        <section class="history" id="history-section" aria-labelledby="history-toggle">
+          <button
+            type="button"
+            class="history__toggle"
+            id="history-toggle"
+            aria-expanded="false"
+            aria-controls="history-panel"
+          >
+            <span class="history__toggle-text">Historial de conversiones</span>
+            <span class="history__toggle-icon" aria-hidden="true"></span>
+          </button>
+
+          <div class="history__panel" id="history-panel" hidden>
+            <p class="history__empty" id="history-empty" hidden>Aún no hay conversiones guardadas.</p>
+            <ul class="history__list" id="history-list"></ul>
+          </div>
+        </section>
+      </main>
+    </article>
+
+    <footer class="page__footer">
+      <p class="page__footer-text">Datos proporcionados por <a class="page__footer-link" href="https://moneyconvert.net/" rel="noopener noreferrer" target="_blank">MoneyConvert</a></p>
+    </footer>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/dom.js"></script>
+  <script src="assets/js/currency-flags.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/converter.js"></script>
+  <script src="assets/js/history.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
